@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Optional VS2022 / VS Code build. Produces the same exe as build.cmd.
+       The csc.exe + build.cmd path remains the dependency-free source of truth. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>DarkFrame</AssemblyName>
+    <RootNamespace>DarkFrame</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- Source lives in the repo root; keep build output out of the way. -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="DarkFrame.cs" />
+  </ItemGroup>
+</Project>
