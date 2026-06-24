@@ -17,7 +17,9 @@ dark theme. DarkFrame asks DWM to draw those frames dark instead.
 
 - Runs in the system tray.
 - Every ~1.5 s it scans visible top-level windows and applies the native
-  immersive dark-mode flag to any new one.
+  immersive dark-mode flag (dark title bar) to any new one.
+- Also darkens the thin outer window border (the active window's accent edge)
+  via `DWMWA_BORDER_COLOR`.
 - Re-applies automatically when an app starts or reconnects (e.g. a new PuTTY
   session), because the flag is not persistent across window recreation.
 

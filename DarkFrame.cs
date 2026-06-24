@@ -22,7 +22,12 @@ namespace DarkFrame
     {
         // DwmSetWindowAttribute attribute ids
         public const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20; // build 18985+
+        public const int DWMWA_BORDER_COLOR = 34;            // build 22000+ (Win11)
         public const int DWMWA_CLOAKED = 14;
+
+        // Dark color (0x00BBGGRR) for the thin outer window border. Neutral gray,
+        // a touch lighter than the title bar so the active frame stays visible.
+        public const int DarkBorderColor = 0x002B2B2B;
 
         // Window style bits
         public const int GWL_STYLE = -16;
@@ -96,6 +101,13 @@ namespace DarkFrame
             int on = 1;
             int hr = Native.DwmSetWindowAttribute(
                 hwnd, Native.DWMWA_USE_IMMERSIVE_DARK_MODE, ref on, sizeof(int));
+
+            // Also darken the thin outer border (the active window's accent edge).
+            // Ignored on pre-Win11 builds; harmless there.
+            int border = Native.DarkBorderColor;
+            Native.DwmSetWindowAttribute(
+                hwnd, Native.DWMWA_BORDER_COLOR, ref border, sizeof(int));
+
             // Only remember successes. Failures (dead/elevated windows) retry next
             // tick at negligible cost; a single DWM call is cheap.
             if (hr == 0) _done.Add(hwnd);
