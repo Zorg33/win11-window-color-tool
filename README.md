@@ -49,6 +49,14 @@ it for:
 | **Start with Windows** | Add/remove an `HKCU\...\Run` entry so it launches at logon. |
 | **Exit**             | Quit and remove the tray icon.                               |
 
+## Dark scrollbars (PuTTY)
+
+DarkFrame only does the title bar. Scrollbars are drawn by each app's own
+process, so they can't be recolored from outside the same way. The companion
+tool **[DarkScroll](darkscroll/README.md)** handles PuTTY's bright scrollbar by
+injecting a small dark-mode DLL into the PuTTY process. It's opt-in and more
+invasive (antivirus may flag the injector) — see its README for the trade-offs.
+
 ## Notes & limitations
 
 - **Admin-elevated windows stay bright.** Windows blocks a normal-privilege

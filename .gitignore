@@ -1,4 +1,7 @@
-DarkFrame.exe
 *.exe
+*.dll
+*.obj
+*.lib
+*.exp
 bin/
 obj/
