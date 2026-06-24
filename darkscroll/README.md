@@ -61,6 +61,20 @@ DarkScroll.exe pageant.exe     :: target a different process name
 running (or add it to startup) to keep new PuTTY windows covered. Pair it with
 DarkFrame for dark title bars *and* scrollbars.
 
+## Auto-start at logon
+
+`DarkScroll.exe` is a console app, so to run it silently at logon use the
+included `start-darkscroll-hidden.vbs` wrapper (launches it with no console
+window) and point an `HKCU\...\Run` entry at it:
+
+```
+Run value "DarkScroll" = wscript.exe "<path>\darkscroll\start-darkscroll-hidden.vbs"
+```
+
+DarkFrame registers itself via its tray "Start with Windows" toggle. With both
+Run entries in place, dark title bars and dark PuTTY scrollbars come up
+automatically after every reboot.
+
 ## Honest caveats
 
 - **Antivirus may flag the injector.** It uses the standard
